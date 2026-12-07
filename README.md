@@ -1,2 +1,3 @@
 # Mubin-portfolio.
-This website is for uploding my educational information
+personal portfolio website showcasing my education, skills, projects,
+certificates and achivements
