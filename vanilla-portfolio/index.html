@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mubin Imran Jahagirdar | Computer Engineering Portfolio</title>
+    <meta
+      name="description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
+    />
+    <meta name="theme-color" content="#582594" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mubin Imran Jahagirdar | Computer Engineering Portfolio" />
+    <meta
+      property="og:description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mubin Imran Jahagirdar | Computer Engineering Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="dynamic-fonts-link"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        if (sessionStorage.getItem('mj_loader_done') === '1') {
+          document.documentElement.classList.add('skip-loader');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="home">
+    <div id="site-bg" class="site-bg" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Loading Screen (shown on initial entry in session) -->
+    <div
+      id="loader"
+      class="loader"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading portfolio"
+    >
+      <div class="loader__inner">
+        <p id="loader-text" class="loader__text"></p>
+        <div class="loader__meter">
+          <span id="loader-percent" class="loader__percent">0%</span>
+          <div class="loader__track" aria-hidden="true">
+            <div id="loader-bar" class="loader__bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header" class="site-header">
+      <div class="container header__inner">
+        <a id="header-brand" class="header__brand" href="./index.html">Mubin Imran Jahagirdar</a>
+
+        <nav class="header__nav" aria-label="Primary navigation">
+          <ul id="nav-list" class="nav__list"></ul>
+        </nav>
+
+        <div class="header__meta">
+          <div id="local-time-wrap" class="header__time" hidden>
+            <span class="header__time-label">Local</span>
+            <time id="local-time" class="header__time-value" datetime=""></time>
+          </div>
+          <a id="header-cta" class="btn btn--primary btn--sm" href="./contact.html">Start a project</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <div class="container mobile-drawer__inner">
+          <ul id="mobile-nav-list" class="mobile-nav__list"></ul>
+          <div class="mobile-drawer__footer">
+            <div id="mobile-time-wrap" class="header__time" hidden>
+              <span class="header__time-label">Local</span>
+              <time id="mobile-local-time" class="header__time-value" datetime=""></time>
+            </div>
+            <div class="mobile-drawer__actions">
+              <a
+                id="mobile-resume-download"
+                class="btn btn--primary"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+              <a id="mobile-cta" class="btn btn--ghost" href="./contact.html">Start a project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="load-error" class="load-error container" role="alert" hidden>
+        <h2>Unable to load portfolio data</h2>
+        <p>
+          Please double-click <code>start-portfolio.bat</code> in this folder or serve the project
+          over a local HTTP server (<code>python -m http.server 8080</code>).
+        </p>
+      </div>
+
+      <!-- Hero Section -->
+      <section id="home" class="hero section" aria-labelledby="hero-headline">
+        <div id="hero-bg" class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__layout">
+            <div class="hero__top">
+              <p id="hero-eyebrow" class="eyebrow reveal"></p>
+              <h1 id="hero-headline" class="hero__headline reveal"></h1>
+              <p id="hero-summary" class="hero__summary reveal"></p>
+              <div id="hero-actions" class="hero__actions reveal"></div>
+            </div>
+
+            <figure id="hero-photo-wrap" class="hero__photo-card reveal" hidden>
+              <img id="hero-photo" class="hero__photo" src="" alt="" decoding="async" />
+              <figcaption class="hero__photo-caption">
+                <span class="hero__photo-name">Mubin Imran Jahagirdar</span>
+                <span class="hero__photo-role">B.Tech Computer Engineering · SY</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="hero__bottom reveal">
+            <div id="hero-availability" class="availability-badge">
+              <span class="availability-badge__dot" aria-hidden="true"></span>
+              <span id="hero-availability-text"></span>
+            </div>
+
+            <a class="scroll-hint" href="#explore">
+              <span class="scroll-hint__text">Explore portfolio sections</span>
+              <span class="scroll-hint__arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Page Portfolio Directory -->
+      <section id="explore" class="home-overview section" aria-labelledby="explore-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-index" aria-hidden="true">01</span>
+              <h2 id="explore-heading" class="section-title">Explore the Portfolio</h2>
+            </div>
+            <p class="section-subtitle">
+              Dedicated sections for background, academics, technical stack, builds, credentials, and timeline
+            </p>
+          </div>
+
+          <div id="home-stats" class="home-stats-strip reveal"></div>
+
+          <div id="home-explore" class="explore-grid"></div>
+
+          <div class="home-cta-band reveal">
+            <div class="home-cta-band__text">
+              <h3 class="home-cta-band__title">Looking for an intern or collaborator?</h3>
+              <p id="home-cta-availability" class="home-cta-band__desc"></p>
+            </div>
+            <div class="home-cta-band__actions">
+              <a class="btn btn--primary" href="./contact.html">Contact Me →</a>
+              <a
+                id="home-resume-download"
+                class="btn btn--ghost"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer__inner">
+        <div class="footer__top">
+          <nav aria-label="Footer navigation">
+            <ul id="footer-links" class="footer__links"></ul>
+          </nav>
+
+          <button id="back-to-top" class="btn btn--ghost btn--sm" type="button" hidden>
+            Back to top ↑
+          </button>
+        </div>
+
+        <div class="footer__bottom">
+          <div id="footer-status" class="footer__status">
+            <span class="availability-badge__dot" aria-hidden="true"></span>
+            <span id="footer-status-text"></span>
+          </div>
+          <p id="footer-copyright" class="footer__copyright"></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./portfolio-data.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

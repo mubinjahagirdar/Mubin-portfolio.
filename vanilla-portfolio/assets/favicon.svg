@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#121316" />
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#C8F25C" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="10" y="10" width="44" height="44" rx="8" fill="#1C1E23" stroke="#C8F25C" stroke-width="2" />
+  <text x="32" y="39" text-anchor="middle" fill="#F2F0EA" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5">MJ</text>
+  <circle cx="50" cy="14" r="3" fill="#C8F25C" />
+</svg>

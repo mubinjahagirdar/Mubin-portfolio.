@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me | Mubin Imran Jahagirdar</title>
+    <meta
+      name="description"
+      content="About Mubin Imran Jahagirdar — second-year B.Tech Computer Engineering undergraduate focused on C/C++, Web Platforms, AI in BFSI, and Cybersecurity."
+    />
+    <meta name="theme-color" content="#582594" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About Me | Mubin Imran Jahagirdar" />
+    <meta
+      property="og:description"
+      content="Background, engineering pillars, academic metrics, and career focus of Mubin Imran Jahagirdar."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About Me | Mubin Imran Jahagirdar" />
+    <meta
+      name="twitter:description"
+      content="Background, engineering pillars, academic metrics, and career focus of Mubin Imran Jahagirdar."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="dynamic-fonts-link"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="about">
+    <div id="site-bg" class="site-bg" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header id="site-header" class="site-header">
+      <div class="container header__inner">
+        <a id="header-brand" class="header__brand" href="./index.html">Mubin Imran Jahagirdar</a>
+
+        <nav class="header__nav" aria-label="Primary navigation">
+          <ul id="nav-list" class="nav__list"></ul>
+        </nav>
+
+        <div class="header__meta">
+          <div id="local-time-wrap" class="header__time" hidden>
+            <span class="header__time-label">Local</span>
+            <time id="local-time" class="header__time-value" datetime=""></time>
+          </div>
+          <a id="header-cta" class="btn btn--primary btn--sm" href="./contact.html">Start a project</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <div class="container mobile-drawer__inner">
+          <ul id="mobile-nav-list" class="mobile-nav__list"></ul>
+          <div class="mobile-drawer__footer">
+            <div id="mobile-time-wrap" class="header__time" hidden>
+              <span class="header__time-label">Local</span>
+              <time id="mobile-local-time" class="header__time-value" datetime=""></time>
+            </div>
+            <div class="mobile-drawer__actions">
+              <a
+                id="mobile-resume-download"
+                class="btn btn--primary"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+              <a id="mobile-cta" class="btn btn--ghost" href="./contact.html">Start a project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="load-error" class="load-error container" role="alert" hidden>
+        <h2>Unable to load portfolio data</h2>
+        <p>
+          Please double-click <code>start-portfolio.bat</code> in this folder or serve the project
+          over a local HTTP server.
+        </p>
+      </div>
+
+      <section class="page-hero" aria-labelledby="about-page-title">
+        <div class="container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current" aria-current="page">About</span>
+          </nav>
+
+          <div class="page-hero__head">
+            <div>
+              <span class="section-index" aria-hidden="true">01 · Profile</span>
+              <h1 id="about-page-title" class="page-hero__title">About Mubin Imran Jahagirdar</h1>
+              <p id="about-page-subtitle" class="page-hero__subtitle"></p>
+            </div>
+            <div class="page-hero__actions">
+              <a class="btn btn--ghost" href="./assets/resume.html" target="_blank" rel="noopener noreferrer">
+                Printable Resume ↗
+              </a>
+              <a
+                id="about-resume-download"
+                class="btn btn--primary"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="about-summary-title">
+        <div class="container">
+          <div class="about-grid">
+            <article class="profile__bio-card surface-card reveal">
+              <div class="profile__portrait-row">
+                <img
+                  id="about-photo"
+                  class="profile__avatar"
+                  src="./assets/images/mubin-portrait.jpg"
+                  alt="Mubin Imran Jahagirdar portrait photo"
+                  decoding="async"
+                />
+                <div>
+                  <h2 id="about-summary-title" class="profile__card-title">Professional Summary</h2>
+                  <p id="about-photo-caption" class="profile__caption"></p>
+                </div>
+              </div>
+              <p id="about-summary" class="profile__summary"></p>
+              <div class="availability-badge">
+                <span class="availability-badge__dot" aria-hidden="true"></span>
+                <span id="about-availability"></span>
+              </div>
+              <div id="about-highlights" class="profile__highlights"></div>
+            </article>
+
+            <aside class="facts-card surface-card reveal" aria-labelledby="facts-title">
+              <span class="profile__eyebrow">Quick Facts</span>
+              <h2 id="facts-title" class="profile__card-title">Profile Snapshot</h2>
+              <ul id="about-facts" class="facts-list"></ul>
+            </aside>
+          </div>
+
+          <div class="section-head reveal">
+            <div>
+              <span class="section-index" aria-hidden="true">02</span>
+              <h2 class="section-title">Engineering Focus</h2>
+            </div>
+            <p class="section-subtitle">Core domains where coursework meets applied prototypes</p>
+          </div>
+
+          <div id="about-pillars" class="pillars-grid"></div>
+
+          <div class="page-next-strip reveal">
+            <div class="page-next-strip__text">
+              <span class="profile__eyebrow">Continue Exploring</span>
+              <h3 class="home-cta-band__title">Academics &amp; Coursework</h3>
+            </div>
+            <div class="page-next-strip__actions">
+              <a class="btn btn--ghost" href="./index.html">← Home</a>
+              <a class="btn btn--primary" href="./education.html">Next: Education →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer__inner">
+        <div class="footer__top">
+          <nav aria-label="Footer navigation">
+            <ul id="footer-links" class="footer__links"></ul>
+          </nav>
+
+          <button id="back-to-top" class="btn btn--ghost btn--sm" type="button" hidden>
+            Back to top ↑
+          </button>
+        </div>
+
+        <div class="footer__bottom">
+          <div id="footer-status" class="footer__status">
+            <span class="availability-badge__dot" aria-hidden="true"></span>
+            <span id="footer-status-text"></span>
+          </div>
+          <p id="footer-copyright" class="footer__copyright"></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./portfolio-data.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Mubin Imran Jahagirdar</title>
+    <meta name="description" content="Owner administration dashboard for GitHub, LinkedIn, and portfolio synchronization." />
+    <meta name="theme-color" content="#582594" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="dynamic-fonts-link"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="admin">
+    <div id="site-bg" class="site-bg" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header id="site-header" class="site-header">
+      <div class="container header__inner">
+        <a id="header-brand" class="header__brand" href="./index.html">Mubin Imran Jahagirdar</a>
+
+        <nav class="header__nav" aria-label="Primary navigation">
+          <ul id="nav-list" class="nav__list"></ul>
+        </nav>
+
+        <div class="header__meta">
+          <div id="local-time-wrap" class="header__time" hidden>
+            <span class="header__time-label">Local</span>
+            <time id="local-time" class="header__time-value" datetime=""></time>
+          </div>
+          <a id="header-cta" class="btn btn--primary btn--sm" href="./contact.html">Start a project</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <div class="container mobile-drawer__inner">
+          <ul id="mobile-nav-list" class="mobile-nav__list"></ul>
+          <div class="mobile-drawer__footer">
+            <div id="mobile-time-wrap" class="header__time" hidden>
+              <span class="header__time-label">Local</span>
+              <time id="mobile-local-time" class="header__time-value" datetime=""></time>
+            </div>
+            <div class="mobile-drawer__actions">
+              <a
+                id="mobile-resume-download"
+                class="btn btn--primary"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+              <a id="mobile-cta" class="btn btn--ghost" href="./contact.html">Start a project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="page-hero" aria-labelledby="admin-page-title">
+        <div class="container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span>More</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current" aria-current="page">Admin Dashboard</span>
+          </nav>
+
+          <div class="page-hero__head">
+            <div>
+              <span class="section-index" aria-hidden="true">Owner Control Center</span>
+              <h1 id="admin-page-title" class="page-hero__title">Portfolio Admin &amp; Sync</h1>
+              <p class="page-hero__subtitle">
+                Manage GitHub &amp; LinkedIn OAuth connections, automatic synchronization, certificates, projects, achievements, skills, and academic records.
+              </p>
+            </div>
+            <div class="page-hero__actions">
+              <a class="btn btn--ghost" href="./projects.html">View Live Projects</a>
+              <button id="admin-logout-btn" class="btn btn--primary" type="button" hidden>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Static Mode Notice (shown if Node server is offline) -->
+          <div id="admin-backend-offline" class="admin-banner admin-banner--error" hidden>
+            <strong>Backend API Offline:</strong> Start the Node.js server (<code>node server.js</code> or
+            <code>start-portfolio.bat</code>) to sign in, store certificates/projects in SQLite, and run GitHub/LinkedIn sync.
+          </div>
+
+          <!-- Owner Login Gate -->
+          <div id="admin-login-section" class="surface-card admin-login-card" hidden>
+            <div class="admin-form">
+              <span class="profile__eyebrow">Owner Authentication</span>
+              <h2 class="pillar-card__title">Sign in to Portfolio Admin</h2>
+              <p class="skill-detail-card__summary">
+                Protected by server-side HTTP-only session cookies. OAuth tokens and secrets are encrypted at rest and never sent to the browser.
+              </p>
+
+              <div id="default-password-warning" class="admin-banner" hidden>
+                <strong>Local Setup Notice:</strong> <code>ADMIN_PASSWORD</code> is not customized in <code>.env</code>. Using default development password <code>MubinAdmin@2026</code> — set a strong password in <code>.env</code> before deploying.
+              </div>
+
+              <form id="admin-login-form" class="admin-form">
+                <div class="field-group">
+                  <label class="field-label" for="admin-password-input">Admin Password</label>
+                  <input
+                    id="admin-password-input"
+                    class="field-input"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter owner password"
+                    required
+                  />
+                </div>
+                <p id="admin-login-error" class="wizard__error" role="alert" hidden></p>
+                <button type="submit" class="btn btn--primary">Unlock Dashboard →</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Authenticated Workspace -->
+          <div id="admin-workspace" hidden>
+            <div id="admin-oauth-alert" class="admin-banner admin-banner--info" hidden></div>
+
+            <!-- Synchronization Status Panel -->
+            <div class="section-head">
+              <div>
+                <span class="section-index" aria-hidden="true">01</span>
+                <h2 class="section-title">Synchronization Status</h2>
+              </div>
+              <p id="sync-last-run-label" class="section-subtitle"></p>
+            </div>
+
+            <div id="sync-kpi-strip" class="kpi-strip"></div>
+
+            <div class="sync-grid">
+              <!-- GitHub Connection Card -->
+              <article class="surface-card sync-card">
+                <div class="sync-card__head">
+                  <div>
+                    <span class="profile__eyebrow">Source 01 · Repositories</span>
+                    <h3 class="pillar-card__title">GitHub Integration</h3>
+                  </div>
+                  <span id="gh-status-badge" class="status-badge">Checking...</span>
+                </div>
+                <p id="gh-status-detail" class="skill-detail-card__summary"></p>
+                <div class="sync-card__actions">
+                  <a id="gh-oauth-connect" class="btn btn--primary btn--sm" href="/api/oauth/github/start">
+                    Connect GitHub OAuth
+                  </a>
+                  <button id="gh-oauth-disconnect" class="btn btn--ghost btn--sm" type="button" hidden>
+                    Disconnect
+                  </button>
+                  <button id="gh-sync-now" class="btn btn--ghost btn--sm" type="button">
+                    Sync GitHub Now
+                  </button>
+                </div>
+              </article>
+
+              <!-- LinkedIn Connection Card -->
+              <article class="surface-card sync-card">
+                <div class="sync-card__head">
+                  <div>
+                    <span class="profile__eyebrow">Source 02 · Identity &amp; Share</span>
+                    <h3 class="pillar-card__title">LinkedIn Integration</h3>
+                  </div>
+                  <span id="li-status-badge" class="status-badge">Checking...</span>
+                </div>
+                <p id="li-status-detail" class="skill-detail-card__summary"></p>
+                <ul id="li-capabilities-list" class="capability-list"></ul>
+                <div class="sync-card__actions">
+                  <a id="li-oauth-connect" class="btn btn--primary btn--sm" href="/api/oauth/linkedin/start">
+                    Connect LinkedIn OAuth
+                  </a>
+                  <button id="li-oauth-disconnect" class="btn btn--ghost btn--sm" type="button" hidden>
+                    Disconnect
+                  </button>
+                  <button id="li-sync-now" class="btn btn--ghost btn--sm" type="button">
+                    Verify LinkedIn Sync
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sync Logs -->
+            <div class="surface-card" style="margin-bottom: 2.5rem;">
+              <div class="admin-topbar">
+                <div>
+                  <span class="profile__eyebrow">Audit Trail</span>
+                  <h3 class="pillar-card__title">Recent Synchronization History</h3>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="/api/admin/export-static">
+                  Export portfolio.json ↓
+                </a>
+              </div>
+              <div id="sync-logs-list" class="admin-log-list"></div>
+            </div>
+
+            <!-- Admin Management Tabs -->
+            <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+              <button class="admin-tab" type="button" role="tab" aria-selected="true" data-tab="projects">
+                Projects &amp; GitHub Two-Way
+              </button>
+              <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="certificates">
+                Certificates &amp; LinkedIn Import
+              </button>
+              <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="achievements">
+                Achievements
+              </button>
+              <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="academics">
+                Skills, Education &amp; Experience
+              </button>
+              <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="profile">
+                Profile &amp; Settings
+              </button>
+            </div>
+
+            <!-- TAB 1: Projects & Two-Way GitHub -->
+            <section id="panel-projects" class="admin-tab-panel">
+              <div class="admin-split">
+                <div class="admin-form">
+                  <div class="surface-card">
+                    <h3 id="proj-form-heading" class="pillar-card__title" style="margin-bottom: 1rem;">
+                      Add / Edit Portfolio Project
+                    </h3>
+                    <form id="admin-project-form" class="admin-form">
+                      <input type="hidden" id="proj-id" />
+                      <div class="field-group">
+                        <label class="field-label" for="proj-name">Project Title</label>
+                        <input id="proj-name" class="field-input" type="text" required />
+                      </div>
+                      <div class="wizard__two-col">
+                        <div class="field-group">
+                          <label class="field-label" for="proj-category">Category Track</label>
+                          <select id="proj-category" class="field-select">
+                            <option value="C / C++ & Systems">C / C++ &amp; Systems</option>
+                            <option value="Web & Marketplace UI">Web &amp; Marketplace UI</option>
+                            <option value="AI, BFSI & Cybersecurity">AI, BFSI &amp; Cybersecurity</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="proj-tech">Tech Stack</label>
+                          <input id="proj-tech" class="field-input" type="text" placeholder="C++ · STL · Binary Files" />
+                        </div>
+                      </div>
+                      <div class="wizard__two-col">
+                        <div class="field-group">
+                          <label class="field-label" for="proj-repo-url">GitHub Repo URL</label>
+                          <input id="proj-repo-url" class="field-input" type="url" placeholder="https://github.com/..." />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="proj-demo-url">Live Demo URL</label>
+                          <input id="proj-demo-url" class="field-input" type="text" placeholder="https://... or ./contact.html" />
+                        </div>
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="proj-image">Image / Screenshot Path or URL</label>
+                        <input id="proj-image" class="field-input" type="text" placeholder="./assets/images/proj-linux.jpg" />
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="proj-desc">Description</label>
+                        <textarea id="proj-desc" class="field-textarea" style="min-height: 92px;"></textarea>
+                      </div>
+                      <div class="admin-item__actions">
+                        <button type="submit" class="btn btn--primary btn--sm">Save Project</button>
+                        <button id="proj-reset-btn" type="button" class="btn btn--ghost btn--sm">Clear</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- Two-Way GitHub Tools -->
+                  <div class="surface-card">
+                    <span class="profile__eyebrow">Two-Way GitHub API</span>
+                    <h3 class="pillar-card__title" style="margin: 0.4rem 0 0.8rem;">
+                      Create Repo / Upload Files to GitHub
+                    </h3>
+                    <p class="skill-detail-card__summary" style="margin-bottom: 1rem;">
+                      Requires GitHub OAuth connection or <code>GITHUB_TOKEN</code> in <code>.env</code>. Asks confirmation before creating, updating, or overwriting.
+                    </p>
+
+                    <form id="gh-create-repo-form" class="admin-form" style="margin-bottom: 1.5rem;">
+                      <h4 style="font-size: 0.96rem;">Create New GitHub Repository</h4>
+                      <div class="wizard__two-col">
+                        <input id="gh-new-name" class="field-input" type="text" placeholder="repo-name" required />
+                        <input id="gh-new-homepage" class="field-input" type="url" placeholder="Live Demo URL (optional)" />
+                      </div>
+                      <input id="gh-new-desc" class="field-input" type="text" placeholder="Repository description" />
+                      <button type="submit" class="btn btn--primary btn--sm">Create GitHub Repository</button>
+                    </form>
+
+                    <form id="gh-upload-file-form" class="admin-form">
+                      <h4 style="font-size: 0.96rem;">Upload File to Existing GitHub Repo</h4>
+                      <div class="wizard__two-col">
+                        <input id="gh-up-owner" class="field-input" type="text" value="mubinjahagirdar" placeholder="Owner" required />
+                        <input id="gh-up-repo" class="field-input" type="text" placeholder="Repository name" required />
+                      </div>
+                      <div class="wizard__two-col">
+                        <input id="gh-up-path" class="field-input" type="text" placeholder="Path in repo (e.g. docs/notes.md)" required />
+                        <input id="gh-up-msg" class="field-input" type="text" placeholder="Commit message" />
+                      </div>
+                      <input id="gh-up-file" class="field-input" type="file" required />
+                      <button type="submit" class="btn btn--ghost btn--sm">Upload File to GitHub</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="surface-card">
+                  <h3 class="pillar-card__title" style="margin-bottom: 1rem;">
+                    Managed &amp; Synced Projects (<span id="admin-proj-count">0</span>)
+                  </h3>
+                  <div id="admin-projects-list" class="admin-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 2: Certificates & LinkedIn Import -->
+            <section id="panel-certificates" class="admin-tab-panel" hidden>
+              <div class="admin-split">
+                <div class="admin-form">
+                  <div class="surface-card">
+                    <h3 id="cert-form-heading" class="pillar-card__title" style="margin-bottom: 1rem;">
+                      Add / Upload Certificate
+                    </h3>
+                    <form id="admin-cert-form" class="admin-form" enctype="multipart/form-data">
+                      <input type="hidden" id="cert-id" />
+                      <div class="field-group">
+                        <label class="field-label" for="cert-title">Certificate Title</label>
+                        <input id="cert-title" class="field-input" type="text" required />
+                      </div>
+                      <div class="wizard__two-col">
+                        <div class="field-group">
+                          <label class="field-label" for="cert-issuer">Issuing Organization</label>
+                          <input id="cert-issuer" class="field-input" type="text" required />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="cert-date">Issue Date</label>
+                          <input id="cert-date" class="field-input" type="text" placeholder="Oct 2026" />
+                        </div>
+                      </div>
+                      <div class="wizard__two-col">
+                        <div class="field-group">
+                          <label class="field-label" for="cert-category">Category</label>
+                          <input id="cert-category" class="field-input" type="text" value="AI & BFSI" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="cert-cred-id">Credential ID (optional)</label>
+                          <input id="cert-cred-id" class="field-input" type="text" />
+                        </div>
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="cert-cred-url">Verification URL (optional)</label>
+                        <input id="cert-cred-url" class="field-input" type="url" placeholder="https://..." />
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="cert-file">Upload Certificate PDF or Image (optional)</label>
+                        <input id="cert-file" class="field-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" />
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="cert-detail">Description / Key Skills</label>
+                        <textarea id="cert-detail" class="field-textarea" style="min-height: 82px;"></textarea>
+                      </div>
+                      <div class="admin-item__actions">
+                        <button type="submit" class="btn btn--primary btn--sm">Save Certificate</button>
+                        <button id="cert-reset-btn" type="button" class="btn btn--ghost btn--sm">Clear</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- LinkedIn Manual Import -->
+                  <div class="surface-card">
+                    <span class="profile__eyebrow">LinkedIn Export / Manual Import</span>
+                    <h3 class="pillar-card__title" style="margin: 0.4rem 0 0.7rem;">
+                      Import Certificates (JSON or CSV)
+                    </h3>
+                    <p class="skill-detail-card__summary" style="margin-bottom: 0.85rem;">
+                      Because LinkedIn restricts third-party certification read APIs, paste LinkedIn exported CSV lines (<code>Name,Authority,Started On,Url,License Number</code>) or a JSON array. Duplicates are automatically skipped.
+                    </p>
+                    <form id="cert-import-form" class="admin-form">
+                      <textarea
+                        id="cert-import-text"
+                        class="field-textarea"
+                        placeholder='[{"title":"Course Name","issuer":"Org","date":"Dec 2026","credentialUrl":"https://..."}]'
+                      ></textarea>
+                      <button type="submit" class="btn btn--ghost btn--sm">Import &amp; Deduplicate</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="surface-card">
+                  <h3 class="pillar-card__title" style="margin-bottom: 1rem;">
+                    Certificates (<span id="admin-cert-count">0</span>)
+                  </h3>
+                  <div id="admin-certs-list" class="admin-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 3: Achievements -->
+            <section id="panel-achievements" class="admin-tab-panel" hidden>
+              <div class="admin-split">
+                <div class="surface-card">
+                  <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Add / Edit Achievement</h3>
+                  <form id="admin-ach-form" class="admin-form">
+                    <input type="hidden" id="ach-id" />
+                    <div class="wizard__two-col">
+                      <div class="field-group">
+                        <label class="field-label" for="ach-badge">Badge</label>
+                        <input id="ach-badge" class="field-input" type="text" placeholder="Academic / Grade A" required />
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="ach-date">Date (optional)</label>
+                        <input id="ach-date" class="field-input" type="text" placeholder="Oct 2026" />
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="ach-title">Achievement Title</label>
+                      <input id="ach-title" class="field-input" type="text" required />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="ach-meta">Organisation / Context</label>
+                      <input id="ach-meta" class="field-input" type="text" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="ach-desc">Description</label>
+                      <textarea id="ach-desc" class="field-textarea" style="min-height: 90px;"></textarea>
+                    </div>
+                    <div class="admin-item__actions">
+                      <button type="submit" class="btn btn--primary btn--sm">Save Achievement</button>
+                      <button id="ach-reset-btn" type="button" class="btn btn--ghost btn--sm">Clear</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="surface-card">
+                  <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Achievements List</h3>
+                  <div id="admin-ach-list" class="admin-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: Skills, Education & Experience -->
+            <section id="panel-academics" class="admin-tab-panel" hidden>
+              <div class="admin-split">
+                <div class="admin-form">
+                  <div class="surface-card">
+                    <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Update Education</h3>
+                    <form id="admin-edu-form" class="admin-form">
+                      <input id="edu-form-degree" class="field-input" type="text" placeholder="Degree" required />
+                      <input id="edu-form-inst" class="field-input" type="text" placeholder="Institution" required />
+                      <div class="wizard__two-col">
+                        <input id="edu-form-period" class="field-input" type="text" placeholder="Period" />
+                        <input id="edu-form-year" class="field-input" type="text" placeholder="Year Level" />
+                      </div>
+                      <div class="wizard__two-col">
+                        <input id="edu-form-sgpa" class="field-input" type="text" placeholder="SGPA" />
+                        <input id="edu-form-cgpa" class="field-input" type="text" placeholder="CGPA" />
+                      </div>
+                      <input id="edu-form-details" class="field-input" type="text" placeholder="Summary details" />
+                      <textarea id="edu-form-coursework" class="field-textarea" style="min-height: 75px;" placeholder="Comma-separated coursework"></textarea>
+                      <button type="submit" class="btn btn--primary btn--sm">Save Education</button>
+                    </form>
+                  </div>
+
+                  <div class="surface-card">
+                    <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Manage Skill Domain</h3>
+                    <form id="admin-skill-form" class="admin-form">
+                      <input type="hidden" id="sk-id" />
+                      <input id="sk-category" class="field-input" type="text" placeholder="Category (e.g. Programming)" required />
+                      <input id="sk-items" class="field-input" type="text" placeholder="Comma-separated skills (C, C++, Python)" required />
+                      <input id="sk-applied" class="field-input" type="text" placeholder="Applied in (comma-separated)" />
+                      <textarea id="sk-summary" class="field-textarea" style="min-height: 75px;" placeholder="Category summary"></textarea>
+                      <div class="admin-item__actions">
+                        <button type="submit" class="btn btn--primary btn--sm">Save Skill Group</button>
+                        <button id="sk-reset-btn" type="button" class="btn btn--ghost btn--sm">Clear</button>
+                      </div>
+                    </form>
+                    <div id="admin-skills-list" class="admin-list" style="margin-top: 1rem;"></div>
+                  </div>
+                </div>
+
+                <div class="surface-card">
+                  <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Add / Edit Experience &amp; Timeline</h3>
+                  <form id="admin-exp-form" class="admin-form" style="margin-bottom: 1.25rem;">
+                    <input type="hidden" id="exp-id" />
+                    <div class="wizard__two-col">
+                      <input id="exp-period" class="field-input" type="text" placeholder="Period (e.g. Oct 2026)" required />
+                      <input id="exp-type" class="field-input" type="text" placeholder="Type (Virtual Internship / Milestone)" />
+                    </div>
+                    <input id="exp-role" class="field-input" type="text" placeholder="Role or Program Title" required />
+                    <input id="exp-org" class="field-input" type="text" placeholder="Organisation" required />
+                    <textarea id="exp-points" class="field-textarea" style="min-height: 85px;" placeholder="Bullet points (one per line)"></textarea>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem;">
+                      <input id="exp-spotlight" type="checkbox" /> Feature as Top Spotlight Card
+                    </label>
+                    <div class="admin-item__actions">
+                      <button type="submit" class="btn btn--primary btn--sm">Save Experience</button>
+                      <button id="exp-reset-btn" type="button" class="btn btn--ghost btn--sm">Clear</button>
+                    </div>
+                  </form>
+                  <div id="admin-exp-list" class="admin-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 5: Profile & Settings -->
+            <section id="panel-profile" class="admin-tab-panel" hidden>
+              <div class="surface-card" style="max-width: 780px;">
+                <h3 class="pillar-card__title" style="margin-bottom: 1rem;">Core Profile &amp; Social Links</h3>
+                <form id="admin-profile-form" class="admin-form">
+                  <div class="field-group">
+                    <label class="field-label" for="prof-eyebrow">Hero Eyebrow</label>
+                    <input id="prof-eyebrow" class="field-input" type="text" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="prof-headline">Hero Headline (keep [rotating role] token)</label>
+                    <input id="prof-headline" class="field-input" type="text" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="prof-summary">Professional Summary</label>
+                    <textarea id="prof-summary" class="field-textarea"></textarea>
+                  </div>
+                  <div class="wizard__two-col">
+                    <div class="field-group">
+                      <label class="field-label" for="prof-availability">Availability Status</label>
+                      <input id="prof-availability" class="field-input" type="text" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="prof-location">Location</label>
+                      <input id="prof-location" class="field-input" type="text" />
+                    </div>
+                  </div>
+                  <div class="wizard__two-col">
+                    <div class="field-group">
+                      <label class="field-label" for="prof-email">Contact Email</label>
+                      <input id="prof-email" class="field-input" type="email" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="prof-phone">Phone</label>
+                      <input id="prof-phone" class="field-input" type="text" />
+                    </div>
+                  </div>
+                  <div class="wizard__two-col">
+                    <div class="field-group">
+                      <label class="field-label" for="prof-github">GitHub Username</label>
+                      <input id="prof-github" class="field-input" type="text" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="prof-linkedin">LinkedIn Profile URL</label>
+                      <input id="prof-linkedin" class="field-input" type="url" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn--primary btn--sm" style="align-self: flex-start;">
+                    Save Profile Details
+                  </button>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="admin-toast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer__inner">
+        <div class="footer__top">
+          <nav aria-label="Footer navigation">
+            <ul id="footer-links" class="footer__links"></ul>
+          </nav>
+          <button id="back-to-top" class="btn btn--ghost btn--sm" type="button" hidden>
+            Back to top ↑
+          </button>
+        </div>
+        <div class="footer__bottom">
+          <div id="footer-status" class="footer__status">
+            <span class="availability-badge__dot" aria-hidden="true"></span>
+            <span id="footer-status-text"></span>
+          </div>
+          <p id="footer-copyright" class="footer__copyright"></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./portfolio-data.js" defer></script>
+    <script src="./app.js" defer></script>
+    <script src="./admin.js" defer></script>
+  </body>
+</html>
