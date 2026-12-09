@@ -1,0 +1,17 @@
+# Secrets and local runtime state — NEVER commit to GitHub
+.env
+.env.*
+!.env.example
+
+# SQLite database and encrypted local secret key
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# User-uploaded certificate files
+uploads/
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*

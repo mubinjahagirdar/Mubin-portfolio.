@@ -3,27 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-    <meta name="description" content="Personal portfolio website." />
-    <meta name="theme-color" content="#121316" />
+    <title>Mubin Imran Jahagirdar | Computer Engineering Portfolio</title>
+    <meta
+      name="description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
+    />
+    <meta name="theme-color" content="#582594" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Portfolio" />
-    <meta property="og:description" content="Personal portfolio website." />
+    <meta property="og:title" content="Mubin Imran Jahagirdar | Computer Engineering Portfolio" />
+    <meta
+      property="og:description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Portfolio" />
-    <meta name="twitter:description" content="Personal portfolio website." />
-
-    <!-- Minimal inline SVG favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Crect x='14' y='12' width='36' height='40' rx='4' fill='none' stroke='%23C8F25C' stroke-width='3'/%3E%3Ccircle cx='40' cy='32' r='3.5' fill='%23C8F25C'/%3E%3C/svg%3E"
+    <meta name="twitter:title" content="Mubin Imran Jahagirdar | Computer Engineering Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
     />
 
-    <!-- Typography defaults (overridden or extended dynamically from portfolio.json) -->
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,12 +35,19 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        if (sessionStorage.getItem('mj_loader_done') === '1') {
+          document.documentElement.classList.add('skip-loader');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body>
+  <body data-page="home">
     <div id="site-bg" class="site-bg" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- 1. Loading Screen -->
+    <!-- Loading Screen (shown on initial entry in session) -->
     <div
       id="loader"
       class="loader"
@@ -56,10 +66,10 @@
       </div>
     </div>
 
-    <!-- 2. Header -->
+    <!-- Header -->
     <header id="site-header" class="site-header">
       <div class="container header__inner">
-        <a id="header-brand" class="header__brand" href="#home"></a>
+        <a id="header-brand" class="header__brand" href="./index.html">Mubin Imran Jahagirdar</a>
 
         <nav class="header__nav" aria-label="Primary navigation">
           <ul id="nav-list" class="nav__list"></ul>
@@ -70,7 +80,7 @@
             <span class="header__time-label">Local</span>
             <time id="local-time" class="header__time-value" datetime=""></time>
           </div>
-          <a id="header-cta" class="btn btn--primary btn--sm" href="#contact"></a>
+          <a id="header-cta" class="btn btn--primary btn--sm" href="./contact.html">Start a project</a>
           <button
             id="menu-toggle"
             class="menu-toggle"
@@ -81,12 +91,13 @@
           >
             <span class="menu-toggle__line"></span>
             <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
           </button>
         </div>
       </div>
 
       <!-- Mobile Drawer -->
-      <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
         <div class="container mobile-drawer__inner">
           <ul id="mobile-nav-list" class="mobile-nav__list"></ul>
           <div class="mobile-drawer__footer">
@@ -94,25 +105,38 @@
               <span class="header__time-label">Local</span>
               <time id="mobile-local-time" class="header__time-value" datetime=""></time>
             </div>
-            <a id="mobile-cta" class="btn btn--primary" href="#contact"></a>
+            <div class="mobile-drawer__actions">
+              <a
+                id="mobile-resume-download"
+                class="btn btn--primary"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
+              </a>
+              <a id="mobile-cta" class="btn btn--ghost" href="./contact.html">Start a project</a>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- Fallback alert shown only if portfolio.json cannot be fetched (e.g., opened via file://) -->
       <div id="load-error" class="load-error container" role="alert" hidden>
-        <h2>Unable to load <code>portfolio.json</code></h2>
+        <h2>Unable to load portfolio data</h2>
         <p>
-          Browsers block <code>fetch('./portfolio.json')</code> when opened directly via
-          <code>file://</code>. On Windows, double-click <code>start-portfolio.bat</code> in this
-          folder, or run a local server (<code>python -m http.server 8080</code> or
-          <code>npx serve .</code>) and open <code>http://localhost:8080</code>.
+          Please double-click <code>start-portfolio.bat</code> in this folder or serve the project
+          over a local HTTP server (<code>python -m http.server 8080</code>).
         </p>
       </div>
 
-      <!-- 3. Hero Section -->
+      <!-- Hero Section -->
       <section id="home" class="hero section" aria-labelledby="hero-headline">
         <div id="hero-bg" class="hero__bg" aria-hidden="true"></div>
         <div class="container hero__inner">
@@ -139,220 +163,59 @@
               <span id="hero-availability-text"></span>
             </div>
 
-            <a class="scroll-hint" href="#profile">
-              <span class="scroll-hint__text">Explore resume &amp; work</span>
+            <a class="scroll-hint" href="#explore">
+              <span class="scroll-hint__text">Explore portfolio sections</span>
               <span class="scroll-hint__arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- 3.5. Profile, Education, Skills & Certifications -->
-      <section id="profile" class="profile section" aria-labelledby="profile-heading">
+      <!-- Multi-Page Portfolio Directory -->
+      <section id="explore" class="home-overview section" aria-labelledby="explore-heading">
         <div class="container">
           <div class="section-head reveal">
             <div>
               <span class="section-index" aria-hidden="true">01</span>
-              <h2 id="profile-heading" class="section-title"></h2>
+              <h2 id="explore-heading" class="section-title">Explore the Portfolio</h2>
             </div>
-            <p id="profile-subtitle" class="section-subtitle"></p>
+            <p class="section-subtitle">
+              Dedicated sections for background, academics, technical stack, builds, credentials, and timeline
+            </p>
           </div>
 
-          <div class="profile__top-grid">
-            <div class="profile__bio-card reveal">
-              <div class="profile__portrait-row">
-                <img id="profile-photo" class="profile__avatar" src="" alt="" loading="lazy" decoding="async" />
-                <div>
-                  <h3 id="profile-summary-title" class="profile__card-title"></h3>
-                  <p id="profile-photo-caption" class="profile__caption"></p>
-                </div>
-              </div>
-              <p id="profile-summary" class="profile__summary"></p>
-              <div id="profile-highlights" class="profile__highlights"></div>
+          <div id="home-stats" class="home-stats-strip reveal"></div>
+
+          <div id="home-explore" class="explore-grid"></div>
+
+          <div class="home-cta-band reveal">
+            <div class="home-cta-band__text">
+              <h3 class="home-cta-band__title">Looking for an intern or collaborator?</h3>
+              <p id="home-cta-availability" class="home-cta-band__desc"></p>
             </div>
-
-            <div class="profile__edu-card reveal">
-              <span class="profile__eyebrow">Education</span>
-              <h3 id="edu-degree" class="profile__edu-degree"></h3>
-              <p id="edu-institution" class="profile__edu-inst"></p>
-              <p id="edu-details" class="profile__edu-details"></p>
-
-              <div class="profile__skills-wrap">
-                <span class="profile__eyebrow">Technical Skills</span>
-                <div id="skills-grid" class="skills-grid"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="certs-block reveal">
-            <div class="certs-block__head">
-              <h3 class="certs-block__title">Certifications &amp; Training</h3>
-              <a class="btn btn--ghost btn--sm" href="./assets/resume.html" target="_blank" rel="noopener noreferrer">
-                Printable Resume ↗
+            <div class="home-cta-band__actions">
+              <a class="btn btn--primary" href="./contact.html">Contact Me →</a>
+              <a
+                id="home-resume-download"
+                class="btn btn--ghost"
+                href="./assets/Mubin_Imran_Jahagirdar_Resume.pdf"
+                download="Mubin_Imran_Jahagirdar_Resume.pdf"
+                data-resume-download="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
               </a>
-            </div>
-            <ul id="certs-list" class="certs-grid"></ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Services Section (3D Swipe Doors + Skill Page Reveal) -->
-      <section id="services" class="services section" aria-labelledby="services-heading">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <span class="section-index" aria-hidden="true">02</span>
-              <h2 id="services-heading" class="section-title"></h2>
-            </div>
-            <div class="services__controls">
-              <p class="services__hint">Swipe or choose a door to step inside</p>
-              <div class="carousel-btns" role="group" aria-label="Browse service doors">
-                <button
-                  id="doors-prev"
-                  class="icon-btn"
-                  type="button"
-                  aria-label="Scroll doors left"
-                >
-                  ←
-                </button>
-                <button
-                  id="doors-next"
-                  class="icon-btn"
-                  type="button"
-                  aria-label="Scroll doors right"
-                >
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Horizontal swipe door row -->
-        <div id="doors-viewport" class="doors-viewport">
-          <div id="doors-track" class="doors-track" role="list"></div>
-        </div>
-
-        <!-- Skill Page View (revealed after 3D door opens) -->
-        <div class="container">
-          <div
-            id="skill-stage"
-            class="skill-stage"
-            role="region"
-            aria-labelledby="skill-stage-title"
-            hidden
-          >
-            <div class="skill-stage__bar">
-              <button id="skill-back" class="btn btn--ghost btn--sm" type="button">
-                ← Back to all doors
-              </button>
-              <span id="skill-stage-count" class="skill-stage__count"></span>
-            </div>
-            <div class="skill-stage__head">
-              <h3 id="skill-stage-title" class="skill-stage__title"></h3>
-              <p id="skill-stage-summary" class="skill-stage__summary"></p>
-            </div>
-            <div id="skill-projects" class="projects-grid"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Journey Section (Newest First + Rolling Year Digits) -->
-      <section id="journey" class="journey section" aria-labelledby="journey-heading">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <span class="section-index" aria-hidden="true">03</span>
-              <h2 id="journey-heading" class="section-title"></h2>
-            </div>
-            <p class="section-subtitle">Chronicle · Newest first</p>
-          </div>
-
-          <div class="journey__grid">
-            <aside class="journey__year-panel" aria-label="Active timeline year">
-              <div class="year-roller" aria-live="polite">
-                <span class="year-roller__label">Timeline marker</span>
-                <div id="year-digits" class="year-roller__digits" aria-hidden="true"></div>
-                <p id="year-period-caption" class="year-roller__caption"></p>
-              </div>
-            </aside>
-
-            <ol id="journey-list" class="journey__list"></ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Contact Section (5-Step Single-Question Wizard -> mailto) -->
-      <section id="contact" class="contact section" aria-labelledby="contact-heading">
-        <div class="container contact__grid">
-          <div class="contact__intro reveal">
-            <span class="section-index" aria-hidden="true">04</span>
-            <h2 id="contact-heading" class="section-title"></h2>
-            <p id="contact-reply-time" class="reply-pill"></p>
-            <div class="contact__direct">
-              <span class="contact__direct-label">Direct line</span>
-              <div class="contact__email-row">
-                <a id="contact-email-link" class="contact__email" href="#"></a>
-                <button id="copy-email-btn" class="btn btn--ghost btn--sm" type="button">
-                  Copy
-                </button>
-              </div>
-              <div id="contact-extra-links" class="contact__extra-links"></div>
-            </div>
-          </div>
-
-          <div class="contact__wizard-wrap reveal">
-            <form id="contact-form" class="wizard" novalidate>
-              <div class="wizard__top">
-                <span id="wizard-step-counter" class="wizard__counter">Step 1 of 5</span>
-                <div class="wizard__progress" aria-hidden="true">
-                  <div id="wizard-progress-bar" class="wizard__progress-bar"></div>
-                </div>
-              </div>
-
-              <div id="wizard-screen" class="wizard__screen"></div>
-
-              <p id="wizard-error" class="wizard__error" role="alert" aria-live="assertive" hidden></p>
-
-              <div class="wizard__actions">
-                <button id="wizard-prev" class="btn btn--ghost" type="button" hidden>
-                  ← Previous
-                </button>
-                <button id="wizard-next" class="btn btn--primary" type="button">
-                  Continue →
-                </button>
-                <button id="wizard-submit" class="btn btn--primary" type="submit" hidden>
-                  Open email draft ↗
-                </button>
-              </div>
-            </form>
-
-            <div id="wizard-done" class="wizard-done" hidden aria-live="polite">
-              <span class="wizard-done__badge">Draft ready</span>
-              <h3 class="wizard-done__title">Your email client should open now.</h3>
-              <p class="wizard-done__desc">
-                If no mail app launched automatically, copy the prepared brief below or click the
-                direct mail link.
-              </p>
-              <pre id="wizard-summary" class="wizard-done__summary"></pre>
-              <div class="wizard-done__actions">
-                <a id="wizard-mailto-fallback" class="btn btn--primary" href="#">
-                  Launch mail app ↗
-                </a>
-                <button id="wizard-copy-brief" class="btn btn--ghost" type="button">
-                  Copy brief
-                </button>
-                <button id="wizard-reset" class="btn btn--ghost" type="button">
-                  Start again
-                </button>
-              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- 7. Footer -->
+    <!-- Footer -->
     <footer id="site-footer" class="site-footer">
       <div class="container footer__inner">
         <div class="footer__top">
@@ -375,330 +238,7 @@
       </div>
     </footer>
 
-    <!-- Privacy Dialog -->
-    <dialog id="privacy-dialog" class="modal" aria-labelledby="privacy-title">
-      <div class="modal__box">
-        <div class="modal__head">
-          <h2 id="privacy-title" class="modal__title">Privacy</h2>
-          <button id="privacy-close" class="icon-btn" type="button" aria-label="Close privacy notice">
-            ✕
-          </button>
-        </div>
-        <div class="modal__body">
-          <p>
-            This portfolio runs entirely in your browser without analytics trackers, third-party
-            advertising scripts, or server-side form storage.
-          </p>
-          <p>
-            Project inquiry details entered into the multi-step form remain in local memory on this
-            page and are only assembled into a standard <code>mailto:</code> draft when you choose
-            to send.
-          </p>
-        </div>
-      </div>
-    </dialog>
-
-    <script id="portfolio-fallback" type="application/json">
-{
-  "meta": {
-    "title": "Mubin Imran Jahagirdar | Computer Engineering Portfolio",
-    "description": "Second-year B.Tech Computer Engineering undergraduate building practical, secure, and user-focused technology solutions across C/C++, Web Technologies, AI & Cybersecurity."
-  },
-  "theme": {
-    "mode": "dark",
-    "colors": {
-      "background": "#121316",
-      "surface": "#1C1E23",
-      "text": "#F2F0EA",
-      "muted": "#9A9CA3",
-      "accent": "#C8F25C"
-    },
-    "fonts": {
-      "heading": "Space Grotesk",
-      "body": "Inter"
-    }
-  },
-  "navigation": ["Home", "Profile", "Projects", "My Journey", "Contact"],
-  "loader": {
-    "type": "percentage_counter",
-    "text": "Loading Mubin Imran Jahagirdar's portfolio"
-  },
-  "header": {
-    "showLocalTime": true,
-    "cta": "Start a project"
-  },
-  "hero": {
-    "eyebrow": "B.Tech Computer Engineering · Second Year (SY) · Talegaon Dabhade",
-    "headline": "Hello, I'm Mubin Imran Jahagirdar. I build [rotating role]",
-    "rotatingRoles": [
-      "C & C++ Software",
-      "Web Platforms & UI",
-      "AI & Cyber Solutions"
-    ],
-    "summary": "Second-year B.Tech Computer Engineering undergraduate with a foundation in C/C++, object-oriented programming, data structures, and web technologies. Built academic software prototypes and completed learning programs in AI applications for financial services, ethical hacking, and cybersecurity.",
-    "photo": "./assets/images/mubin-portrait.jpg",
-    "photoAlt": "Portrait of Mubin Imran Jahagirdar in a maroon blazer and white shirt",
-    "backgroundPhoto": "./assets/images/mubin-portrait.jpg",
-    "buttons": [
-      { "label": "Work with me", "target": "#contact" },
-      { "label": "View projects", "target": "#services" },
-      { "label": "View Resume ↗", "target": "./assets/resume.html", "external": true }
-    ],
-    "availability": "Open to Software, Web, AI & Cybersecurity Internships"
-  },
-  "profile": {
-    "heading": "Resume & Credentials",
-    "subtitle": "Education, core technical stack, and verified training programs",
-    "summaryTitle": "Professional Summary",
-    "summary": "Second-year B.Tech Computer Engineering undergraduate with a foundation in C/C++, object-oriented programming, data structures, and web technologies. Built academic software prototypes and completed learning programs in AI applications for financial services, ethical hacking, and cybersecurity. Interested in developing practical, secure, and user-focused technology solutions.",
-    "photo": "./assets/images/mubin-portrait.jpg",
-    "photoAlt": "Mubin Imran Jahagirdar portrait photo",
-    "photoCaption": "Mubin Imran Jahagirdar · Computer Engineering Undergraduate",
-    "highlights": [
-      { "label": "Semester III SGPA", "value": "8.70" },
-      { "label": "Current CGPA", "value": "7.64" },
-      { "label": "Projects Built", "value": "4+" },
-      { "label": "Certifications", "value": "10" }
-    ],
-    "education": {
-      "degree": "B.Tech, Computer Engineering",
-      "institution": "Dr. D. Y. Patil College of Engineering and Innovation, Talegaon Dabhade",
-      "details": "Second Year (SY) · Semester III SGPA: 8.70 · Current CGPA: 7.64"
-    },
-    "skills": [
-      {
-        "category": "Programming",
-        "items": ["C", "C++"]
-      },
-      {
-        "category": "Web",
-        "items": ["HTML", "Web Development", "REST API concepts"]
-      },
-      {
-        "category": "Core",
-        "items": ["OOP", "STL", "Data Structures", "File Handling"]
-      },
-      {
-        "category": "Tools & Domains",
-        "items": [
-          "Generative AI fundamentals",
-          "AI in Financial Services",
-          "Data Analytics for BFSI",
-          "Cybersecurity fundamentals",
-          "Risk & Fraud Detection",
-          "Business Communication"
-        ]
-      }
-    ],
-    "certifications": [
-      {
-        "title": "Virtual Internship Program — AI Specialist, BFSI Track",
-        "issuer": "SmartBridge, NASSCOM FutureSkills Prime",
-        "date": "24 Aug–03 Oct 2026 · Issued 23 Oct 2026",
-        "detail": "Industry-integrated learning in AI in Financial Services, Risk & Fraud Detection, Data Analytics for BFSI, and Insurance Workflows."
-      },
-      {
-        "title": "Become Next-Generation Ethical Hacker with AI",
-        "issuer": "WsCube Tech",
-        "date": "20 Sep 2026"
-      },
-      {
-        "title": "Ethical Hacking & Cybersecurity Workshop (2 hours)",
-        "issuer": "VaultOfCodes",
-        "date": "15 Sep 2026",
-        "detail": "Practical exposure to reconnaissance, network scanning, Wi-Fi security, and web vulnerabilities."
-      },
-      {
-        "title": "Software Engineering Job Simulation",
-        "issuer": "JPMorgan Chase & Co. / Forage",
-        "date": "May 2026"
-      },
-      {
-        "title": "C & C++ Programming",
-        "issuer": "Imarticus Learning · Grade A",
-        "date": "May 2026"
-      },
-      {
-        "title": "Web Development",
-        "issuer": "Sololearn",
-        "date": "Aug 2026"
-      },
-      {
-        "title": "Intensive AI Bootcamp",
-        "issuer": "NxtWave",
-        "date": "Aug 2026"
-      },
-      {
-        "title": "Business Communication",
-        "issuer": "Imarticus Learning · Grade A",
-        "date": "Jan 2026"
-      },
-      {
-        "title": "60-Minute AI Master Class",
-        "issuer": "MKCL",
-        "date": "Aug 2026"
-      },
-      {
-        "title": "Introduction to Generative AI Studio",
-        "issuer": "Google Cloud / SkillUp",
-        "date": "Sep 2025"
-      }
-    ]
-  },
-  "services": {
-    "heading": "Pick a door",
-    "layout": "horizontal_swipe_doors",
-    "interaction": "door opens in 3D on click, then shows that skill's page",
-    "items": [
-      {
-        "title": "C / C++ & Systems",
-        "summary": "Structured C data layers, binary-file persistence, C++/STL interfaces, OOP, and data structures.",
-        "projects": [
-          {
-            "name": "Hybrid Inventory Manager",
-            "tech": "C · C++ · STL · Binary Files",
-            "description": "Designed a hybrid inventory-management system with a C-based data layer using structs and binary-file persistence, paired with a C++/STL interface. Implemented CRUD operations and soft-delete functionality.",
-            "image": "./assets/images/proj-linux.jpg",
-            "link": "#contact"
-          }
-        ]
-      },
-      {
-        "title": "Web & Marketplace UI",
-        "summary": "Web platforms, AI-assisted product prototyping, UI/UX simplification, and dual-sided marketplace concepts.",
-        "projects": [
-          {
-            "name": "ProConnect — AI-Generated Service Marketplace Prototype",
-            "tech": "Antigravity AI · Generative AI Prompting",
-            "description": "Prototyped a location-based dual-marketplace web interface, including a subscription-based revenue model and dynamic budget-negotiation concept.",
-            "image": "./assets/images/proj-esp32.jpg",
-            "link": "#contact"
-          },
-          {
-            "name": "SoilOsync — Soil Health Monitoring Platform",
-            "tech": "Web Platform · UI/UX",
-            "description": "Conceptualized a web platform for soil-health monitoring, focusing on a simplified interface for presenting complex data.",
-            "image": "./assets/images/proj-bms.jpg",
-            "link": "#contact"
-          },
-          {
-            "name": "CivilConnect — Dual-Login Trades Marketplace App",
-            "tech": "4-Person Student Team · Product Design",
-            "description": "Co-designed a mobile marketplace connecting customers with civil trade professionals, with a daily-listing-fee revenue model.",
-            "image": "./assets/images/proj-riscv.jpg",
-            "link": "#contact"
-          }
-        ]
-      },
-      {
-        "title": "AI, BFSI & Cybersecurity",
-        "summary": "Generative AI fundamentals, AI in Financial Services, Risk & Fraud Detection, and practical ethical hacking.",
-        "projects": [
-          {
-            "name": "AI Specialist Track (BFSI) — Virtual Internship",
-            "tech": "SmartBridge · NASSCOM FutureSkills Prime",
-            "description": "Completed industry-integrated training (24 Aug–03 Oct 2026) covering AI in Financial Services, Risk & Fraud Detection, Data Analytics for BFSI, and Insurance Workflows.",
-            "image": "./assets/images/proj-riscv.jpg",
-            "link": "https://www.linkedin.com/in/mubin-jahagirdar-705978383"
-          },
-          {
-            "name": "Ethical Hacking & Cybersecurity Training",
-            "tech": "WsCube Tech · VaultOfCodes",
-            "description": "Hands-on exposure to AI-assisted ethical hacking, reconnaissance, network scanning, Wi-Fi security, and web vulnerabilities.",
-            "image": "./assets/images/proj-linux.jpg",
-            "link": "https://www.linkedin.com/in/mubin-jahagirdar-705978383"
-          }
-        ]
-      }
-    ]
-  },
-  "journey": {
-    "heading": "How I got here",
-    "layout": "scroll_timeline_with_animated_year",
-    "order": "newest_first",
-    "items": [
-      {
-        "period": "Aug – Oct 2026",
-        "role": "Virtual Internship — AI Specialist, BFSI Track",
-        "organisation": "SmartBridge · NASSCOM FutureSkills Prime (Issued 23 Oct 2026)",
-        "points": [
-          "Completed industry-integrated learning in AI in Financial Services, Risk & Fraud Detection, Data Analytics for BFSI, and Insurance Workflows",
-          "Applied data-driven problem solving to financial risk and workflow scenarios"
-        ]
-      },
-      {
-        "period": "Sep 2026",
-        "role": "Ethical Hacking & Cybersecurity Programs",
-        "organisation": "WsCube Tech (20 Sep 2026) · VaultOfCodes (15 Sep 2026)",
-        "points": [
-          "Completed 'Become Next-Generation Ethical Hacker with AI' with WsCube Tech",
-          "Gained practical exposure to reconnaissance, network scanning, Wi-Fi security, and web vulnerabilities at VaultOfCodes"
-        ]
-      },
-      {
-        "period": "Aug 2026",
-        "role": "Web Development & Intensive AI Bootcamps",
-        "organisation": "Sololearn · NxtWave · MKCL",
-        "points": [
-          "Completed Web Development certification on Sololearn alongside REST API and frontend fundamentals",
-          "Attended the Intensive AI Bootcamp (NxtWave) and 60-Minute AI Master Class (MKCL)"
-        ]
-      },
-      {
-        "period": "May 2026",
-        "role": "Software Engineering & C/C++ Mastery",
-        "organisation": "JPMorgan Chase & Co. / Forage · Imarticus Learning",
-        "points": [
-          "Completed the JPMorgan Chase & Co. Software Engineering Job Simulation via Forage",
-          "Earned Grade A in C & C++ Programming from Imarticus Learning; built Hybrid Inventory Manager using C structs, binary files, and C++/STL"
-        ]
-      },
-      {
-        "period": "Jan 2026",
-        "role": "Business Communication & Academic Prototypes",
-        "organisation": "Imarticus Learning (Grade A) · Student Team Projects",
-        "points": [
-          "Earned Grade A in Business Communication from Imarticus Learning",
-          "Prototyped ProConnect, SoilOsync, and co-designed CivilConnect in a 4-person student team"
-        ]
-      },
-      {
-        "period": "Sep 2025 – Present",
-        "role": "B.Tech, Computer Engineering (Second Year)",
-        "organisation": "Dr. D. Y. Patil College of Engineering and Innovation, Talegaon Dabhade",
-        "points": [
-          "Semester III SGPA: 8.70 · Current CGPA: 7.64",
-          "Completed Introduction to Generative AI Studio (Google Cloud / SkillUp — Sep 2025)"
-        ]
-      }
-    ]
-  },
-  "contact": {
-    "heading": "Have an idea? Let's build it.",
-    "email": "jahagirdarmj27@gmail.com",
-    "phone": "+91 7083861077",
-    "linkedin": "https://www.linkedin.com/in/mubin-jahagirdar-705978383",
-    "linkedinLabel": "linkedin.com/in/mubin-jahagirdar-705978383",
-    "form": {
-      "type": "multi_step",
-      "delivery": "mailto",
-      "steps": [
-        "What do you need?",
-        "Project details",
-        "Budget",
-        "Timeline",
-        "Your name and email"
-      ]
-    },
-    "replyTime": "Usually replies within 24 hours · +91 7083861077"
-  },
-  "footer": {
-    "links": ["Home", "Profile", "Projects", "My Journey", "Contact", "Privacy"],
-    "backToTop": true,
-    "copyright": "© 2026 Mubin Imran Jahagirdar"
-  }
-}
-    </script>
+    <script src="./portfolio-data.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
